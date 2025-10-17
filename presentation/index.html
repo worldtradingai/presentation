@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#1E1E2E" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Worldtrading AI - 智能量化金融服務平台</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- 防止开发工具弹窗和广告 -->
+    <script>
+      // 移除任何开发环境提示和广告
+      function removeAdsAndDevNotices() {
+        // 常见开发提示选择器
+        const devSelectors = [
+          '.vite-error-overlay', 
+          '.development-notice', 
+          '.dev-tools-notice',
+          '.dev-notice',
+          '.popup-notice',
+          '.banner-ad'
+        ];
+        
+        // 移除所有匹配的元素
+        devSelectors.forEach(selector => {
+          const elements = document.querySelectorAll(selector);
+          elements.forEach(el => {
+            // 添加淡出动画
+            el.style.transition = 'opacity 0.3s ease';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          });
+        });
+      }
+      
+      // 页面加载时执行
+      window.addEventListener('load', function() {
+        // 立即执行一次
+        removeAdsAndDevNotices();
+        
+        // 定期检查并移除
+        setInterval(removeAdsAndDevNotices, 500);
+        
+        // 禁用开发环境检测
+        Object.defineProperties(window, {
+          '__VITE_IS_DEV__': {
+            value: false,
+            writable: false,
+            configurable: false
+          },
+          '__DEV__': {
+            value: false,
+            writable: false,
+            configurable: false
+          },
+          '__COZE_DEV__': {
+            value: false,
+            writable: false,
+            configurable: false
+          },
+          'IS_DEV': {
+            value: false,
+            writable: false,
+            configurable: false
+          }
+        });
+        
+        // 覆盖console.log，防止开发日志输出
+        const originalConsoleLog = console.log;
+        console.log = function(...args) {
+          // 过滤掉可能的开发提示
+          const filteredArgs = args.filter(arg => {
+            if (typeof arg === 'string') {
+              return !arg.includes('development') && 
+                     !arg.includes('dev mode') && 
+            }
+            return true;
+          });
+          
+          if (filteredArgs.length > 0) {
+            originalConsoleLog.apply(console, filteredArgs);
+          }
+        };
+        
+        // 添加DOM变化监听器，自动移除新增的广告元素
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.addedNodes.length > 0) {
+              removeAdsAndDevNotices();
+            }
+          });
+        });
+        
+        // 监听整个文档的变化
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      });
+    </script>
+  </body>
+</html>
